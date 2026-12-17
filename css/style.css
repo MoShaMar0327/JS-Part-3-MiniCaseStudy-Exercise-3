@@ -152,18 +152,13 @@ opacity: 1;
 /* css for modal */
 
 .modal{
-  display: none;
   background-color: white;
   position: absolute;
   top: 33%;
   left: 39%;
   text-align: center;
   padding: 2% 4%;
-  z-index: 2000;
-}
 
-.modal.active{
-  display: block;
 }
 
 .nav-main {
@@ -188,12 +183,9 @@ opacity: 1;
   background-size: 40%;
   background-position: center;
   cursor: pointer;
-  transition: transform 0.25s ease, background-color 0.25s ease, background-size 0.25s ease;
+  transition-duration: .25s;
 
-}
 
-.btn-toggle-nav.rotated {
-  transform: rotate(90deg);
 }
 
 .btn-toggle-nav:hover {
@@ -267,21 +259,8 @@ color: #FFF;
 font-size:16px;
 font-family: inherit;
 white-space: nowrap;
-opacity: 0;
+/*opacity: 0;*/
 transition: all 0.5s ease-in-out;
-}
-
-.nav-sidebar.open {
-  width: 272px;
-}
-
-.nav-sidebar.open ul {
-  visibility: visible;
-}
-
-.nav-sidebar.open ul li span,
-.nav-sidebar.open ul li a {
-  opacity: 1;
 }
 
 .nav-sidebar ul li a:hover{

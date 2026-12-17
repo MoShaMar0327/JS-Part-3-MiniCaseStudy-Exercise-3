@@ -5,102 +5,94 @@ const passwordInput = document.getElementById("pwd")
 const modal = document.querySelector(".modal")
 const modalMessage = modal ? modal.querySelector("p") : null
 
+// Hide modal by default since style.css does not define a hidden or .active state
+if (modal) {
+  modal.style.display = "none"
+}
+
 // Expected credentials for basic client-side authentication
 const validUsername = "John Doe"
 const validPassword = "HughJass420"
 
 // Displays the modal and updates its message text if provided
-function showModal(message){
-
-  // Stop if this page does not contain a .modal element
+function showModal(message) {
   if (!modal) return
 
-  // Update the modal paragraph text when a custom message is passed
-  if (modalMessage && message){
+  if (modalMessage && message) {
     modalMessage.textContent = message
   }
 
-  // Reveal the modal via CSS (.modal.active)
-  modal.classList.add("active")
+  modal.style.display = "block"
 }
 
 // Hides the modal, clears the password field, and returns focus to the username input
-function dismissModal(){
-
-  // Stop if there is no modal to hide
+function dismissModal() {
   if (!modal) return
 
-  modal.classList.remove("active")
+  modal.style.display = "none"
 
-  // Clear password so stale input does not remain after closing
   if (passwordInput) passwordInput.value = ""
-
-  // Return cursor to username input for quick re-entry
   if (usernameInput) usernameInput.focus()
 }
 
 // Checks whether entered username and password match the expected values
-function verifyCredentials(username, password){
+function verifyCredentials(username, password) {
   return username === validUsername && password === validPassword
 }
 
 // Prevents default form submission, validates inputs, and handles login success or failure
-function validateLogin(event){
-
-  // Stop the browser from reloading or submitting the form normally
-  if (event){
+function validateLogin(event) {
+  if (event) {
     event.preventDefault()
   }
 
-  // Exit safely if input elements are missing on the current page
   if (!usernameInput || !passwordInput) return false
 
-  // Trim outer spaces from username; keep password exact
   const username = usernameInput.value.trim()
   const password = passwordInput.value
 
-  // Prompt the user if either field is left blank
-  if (!username || !password){
+  if (!username || !password) {
     showModal("Please enter both a username and a password.")
     return false
   }
 
-  // On valid credentials, ensure modal is closed and redirect to index.html
-  if (verifyCredentials(username, password)){
-    if (modal){
-      modal.classList.remove("active")
+  if (verifyCredentials(username, password)) {
+    if (modal) {
+      modal.style.display = "none"
     }
     window.location.href = "index.html"
     return true
   }
 
-  // Otherwise show the invalid-credentials error modal
   showModal("Incorrect username or password")
   return false
 }
 
-// Attach submit handler only on pages where #login-form exists
-if (loginForm){
+if (loginForm) {
   loginForm.addEventListener("submit", validateLogin)
 }
 
 // Tracks whether the sidebar navigation is currently expanded
 let isNavOpen = false
 
-// Toggles the sidebar width, link visibility, and toggle button rotation
-function toggleNav(){
+// Toggles the sidebar width, link visibility, and toggle button rotation via inline styles
+function toggleNav() {
   const sidebar = document.querySelector(".nav-sidebar")
   const toggleBtn = document.querySelector(".btn-toggle-nav")
 
-  // Exit safely if the current page has no sidebar
   if (!sidebar) return
 
-  // Flip open/closed state and apply matching classes
+  const navList = sidebar.querySelector("ul")
   isNavOpen = !isNavOpen
-  sidebar.classList.toggle("open", isNavOpen)
 
-  // Rotate the toggle button when the toggle element exists
-  if (toggleBtn){
-    toggleBtn.classList.toggle("rotated", isNavOpen)
+  sidebar.style.width = isNavOpen ? "240px" : "50px"
+
+  if (navList) {
+    navList.style.visibility = isNavOpen ? "visible" : "hidden"
+    navList.style.overflow = isNavOpen ? "visible" : "hidden"
+  }
+
+  if (toggleBtn) {
+    toggleBtn.style.transform = isNavOpen ? "rotate(90deg)" : "rotate(0deg)"
   }
 }

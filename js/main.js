@@ -31,8 +31,9 @@ function dismissModal() {
 
   modal.style.display = "none"
 
-  if (passwordInput) passwordInput.value = ""
   if (usernameInput) usernameInput.focus()
+  if (usernameInput) usernameInput.value = ""
+  if (passwordInput) passwordInput.value = ""
 }
 
 // Checks whether entered username and password match the expected values
